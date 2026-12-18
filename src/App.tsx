@@ -20,6 +20,12 @@ import coffeeShop8 from "./assets/coffeeshop8.png";
 import gamehub1 from "./assets/gamehub1.jfif";
 import gamehub2 from "./assets/gamehub2.jfif";
 import gamehub3 from "./assets/gamehub3.jfif";
+import Volleyball1 from "./assets/volleyball1.png";
+import Volleyball2 from "./assets/volleyball2.png";
+import Volleyball3 from "./assets/volleyball3.png";
+import Beauty1 from "./assets/beauty1.png";
+import Beauty2 from "./assets/beauty2.png";
+import Beauty3 from "./assets/beauty3.png";
 import "./App.css";
 
 // ==========================================
@@ -104,6 +110,41 @@ const projects = [
     ],
   },
 
+  {
+    title: "Volleyball Scouting App",
+    liveDemo: "https://volleyball-scouting-iota.vercel.app/",
+
+    images: [Volleyball1, Volleyball2, Volleyball3],
+
+    description:
+      "Developed a responsive volleyball scouting application that enables coaches to manage matches, track player performance in real time, calculate skill-based statistics, and generate detailed analytical reports using JavaScript, Bootstrap, and Supabase.",
+    technologies: [
+      "React",
+      "TypeScript",
+      "Bootstrap",
+      "Supabase",
+      "React Router",
+      "Vite",
+    ],
+  },
+  {
+    title: "BeautyCenter Website&Dashboard",
+    liveDemo: "https://beauty-center-rouge.vercel.app/",
+
+    images: [Beauty1, Beauty2, Beauty3],
+
+    description:
+      "A responsive Arabic website for beauty centers to showcase services, prices, and galleries, with an admin dashboard for easy content management.",
+    technologies: [
+      "React",
+      "TypeScript",
+      "Bootstrap",
+      "React Router",
+      "Appwrite",
+
+      "Vite",
+    ],
+  },
   {
     title: "GameHub",
     liveDemo: "https://game-hub-one-gray.vercel.app/",
