@@ -58,7 +58,9 @@
   color: #080811 !important;
   background: linear-gradient(110deg, #b9a2ff, #85b5ff) !important;
   font-weight: 600;
-  transition: filter 0.2s ease, transform 0.2s ease;
+  transition:
+    filter 0.2s ease,
+    transform 0.2s ease;
 }
 
 .portfolio .btn-primary:hover,
@@ -117,7 +119,9 @@
 }
 
 .custom-card {
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .custom-card:hover {
@@ -187,11 +191,7 @@
 
 .contact-panel {
   background:
-    radial-gradient(
-      ellipse at top,
-      rgba(124, 104, 222, 0.1),
-      transparent 65%
-    ),
+    radial-gradient(ellipse at top, rgba(124, 104, 222, 0.1), transparent 65%),
     var(--card) !important;
 }
 
@@ -230,5 +230,124 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+/* ==============================
+   GLOBAL ANIMATIONS
+============================== */
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hero entrance animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#home .col-lg-7 {
+  animation: fadeUp 0.8s ease both;
+}
+
+#home .col-lg-5 {
+  animation: fadeUp 1s ease both;
+}
+
+/* Cards hover animation */
+.custom-card {
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.custom-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent-color);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Project image hover */
+.project-image {
+  transition: transform 0.5s ease;
+}
+
+.project-carousel:hover .project-image {
+  transform: scale(1.04);
+}
+
+/* Buttons animation */
+.btn {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+/* Social icons animation */
+.social-link {
+  display: inline-flex;
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+.social-link:hover {
+  transform: translateY(-5px);
+  color: var(--accent-color);
+}
+
+/* Navbar links */
+.nav-link {
+  transition: color 0.25s ease;
+}
+
+/* Accessibility: reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* =================================
+   SECTION SCROLL ANIMATIONS
+================================= */
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
