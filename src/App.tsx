@@ -266,14 +266,6 @@ function App() {
                 <a href="#contact" className="btn btn-outline-light">
                   Contact Me
                 </a>
-
-                <a
-                  href={profile.cvPath}
-                  className="btn btn-outline-light"
-                  download>
-                  <FiDownload className="me-2" />
-                  Download CV
-                </a>
               </div>
 
               {/* Social media links */}
