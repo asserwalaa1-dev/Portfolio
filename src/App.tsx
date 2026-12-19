@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   FiArrowUpRight,
   FiBriefcase,
@@ -172,6 +172,41 @@ function App() {
   // Controls mobile navigation menu
   const [menuOpen, setMenuOpen] = useState(false);
 
+  // Reveal every section when it enters the viewport
+  useEffect(() => {
+    const sections = document.querySelectorAll(".reveal-section");
+
+    // Show sections immediately if Intersection Observer is unavailable
+    if (!("IntersectionObserver" in window)) {
+      sections.forEach((section) => {
+        section.classList.add("is-visible");
+      });
+
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+
+            // Animate each section only once
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.15,
+        rootMargin: "0px 0px -40px 0px",
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
+  }, []);
+
   // Close mobile menu after clicking a navigation link
   const closeMenu = () => setMenuOpen(false);
 
@@ -233,7 +268,7 @@ function App() {
             HERO SECTION
         ====================================== */}
 
-        <section id="home" className="container py-5">
+        <section id="home" className="container py-5 reveal-section">
           <div className="row align-items-center g-5 py-lg-5">
             {/* Hero introduction */}
             <div className="col-lg-7">
@@ -333,7 +368,7 @@ function App() {
             ABOUT SECTION
         ====================================== */}
 
-        <section id="about" className="container py-5">
+        <section id="about" className="container py-5 reveal-section">
           <div className="section-heading mb-4">
             <p className="accent small fw-bold">01 — ABOUT ME</p>
 
@@ -369,7 +404,7 @@ function App() {
             SKILLS SECTION
         ====================================== */}
 
-        <section id="skills" className="container py-5">
+        <section id="skills" className="container py-5 reveal-section">
           <div className="section-heading mb-4">
             <p className="accent small fw-bold">02 — MY TOOLKIT</p>
 
@@ -393,7 +428,7 @@ function App() {
             EXPERIENCE SECTION
         ====================================== */}
 
-        <section id="experience" className="container py-5">
+        <section id="experience" className="container py-5 reveal-section">
           <div className="section-heading mb-4">
             <p className="accent small fw-bold">03 — EXPERIENCE</p>
 
@@ -434,7 +469,7 @@ function App() {
             Each project has its own image carousel
         ====================================== */}
 
-        <section id="projects" className="container py-5">
+        <section id="projects" className="container py-5 reveal-section">
           <div className="section-heading mb-4">
             <p className="accent small fw-bold">04 — SELECTED WORK</p>
 
@@ -552,7 +587,7 @@ function App() {
             CONTACT SECTION
         ====================================== */}
 
-        <section id="contact" className="container py-5 my-4">
+        <section id="contact" className="container py-5 my-4 reveal-section">
           <div className="contact-panel rounded-4 p-4 p-md-5 text-center">
             <p className="accent small fw-bold">05 — GET IN TOUCH</p>
 
