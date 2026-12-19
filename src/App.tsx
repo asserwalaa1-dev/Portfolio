@@ -1,6 +1,5 @@
 import { useState } from "react";
 import {
-  FiArrowDown,
   FiArrowUpRight,
   FiBriefcase,
   FiCode,
@@ -589,13 +588,6 @@ function App() {
               href={`mailto:${profile.email}`}>
               Let's Talk <FiArrowUpRight />
             </a>
-
-            <div className="mt-3">
-              <a className="project-link" href={profile.cvPath} download>
-                <FiArrowDown className="me-2" />
-                Download my CV
-              </a>
-            </div>
           </div>
         </section>
       </main>
