@@ -4,7 +4,6 @@ import {
   FiArrowUpRight,
   FiBriefcase,
   FiCode,
-  FiDownload,
   FiLinkedin,
   FiMail,
   FiMenu,
@@ -266,8 +265,6 @@ function App() {
                 <a href="#contact" className="btn btn-outline-light">
                   Contact Me
                 </a>
-
-           
               </div>
 
               {/* Social media links */}
